@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Bore Amulya — student, web developer and programmer.">
+  <title>Bore Amulya | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #090b16; --surface: rgba(255,255,255,.055); --surface-2: rgba(255,255,255,.085);
+      --text: #f5f6ff; --muted: #a5abc2; --line: rgba(255,255,255,.11);
+      --purple: #9b6cff; --blue: #55b8ff; --pink: #ff68b5;
+      --gradient: linear-gradient(115deg,var(--purple),var(--blue),var(--pink));
+      --shadow: 0 20px 70px rgba(0,0,0,.28); --nav: rgba(9,11,22,.78);
+    }
+    body.light {
+      --bg:#f5f6fc; --surface:rgba(255,255,255,.75); --surface-2:#fff; --text:#17182a;
+      --muted:#62677f; --line:rgba(20,25,50,.12); --nav:rgba(245,246,252,.82);
+      --shadow:0 18px 55px rgba(30,35,70,.10);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { font-family:Inter, ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; overflow-x:hidden; transition:background .3s,color .3s; }
+    a { color:inherit; text-decoration:none; }
+    button,input,textarea { font:inherit; }
+    .container { width:min(1120px,calc(100% - 42px)); margin:auto; }
+    .orb { position:fixed; width:380px;height:380px;border-radius:50%;filter:blur(100px);opacity:.16;z-index:-1;pointer-events:none; }
+    .orb.one {background:#8c4dff;top:5%;left:-180px}.orb.two{background:#168cff;right:-190px;top:48%}
+    header { position:fixed;inset:0 0 auto;z-index:20;background:var(--nav);backdrop-filter:blur(18px);border-bottom:1px solid var(--line); }
+    nav {height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo {font-size:1.35rem;font-weight:850;letter-spacing:-1px}.logo span{background:var(--gradient);background-clip:text;color:transparent}
+    .nav-links {display:flex;align-items:center;gap:27px;list-style:none}.nav-links a{font-size:.9rem;color:var(--muted);transition:.25s}.nav-links a:hover,.nav-links a.active{color:var(--text)}
+    .nav-actions{display:flex;align-items:center;gap:10px}.icon-btn,.menu-btn{width:42px;height:42px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:13px;cursor:pointer}
+    .menu-btn{display:none;font-size:1.25rem}
+    .section {padding:105px 0}.eyebrow{color:var(--blue);font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .section-title{font-size:clamp(2rem,4vw,3rem);letter-spacing:-1.5px;line-height:1.15;margin:10px 0 14px}.section-intro{color:var(--muted);max-width:650px}
+    .gradient-text{background:var(--gradient);background-clip:text;color:transparent}
+    .hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 70px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:65px}
+    .hero h1{font-size:clamp(2.8rem,6vw,5.25rem);line-height:1.04;letter-spacing:-3px;margin:15px 0 18px}.hero h1 .name{display:block}
+    .role-line{font-size:clamp(1.1rem,2vw,1.45rem);font-weight:650;min-height:42px}.typed{color:var(--blue)}.cursor{color:var(--pink);animation:blink .8s infinite}
+    @keyframes blink{50%{opacity:0}}
+    .hero-copy{max-width:590px;color:var(--muted);font-size:1.03rem;margin:20px 0 30px}
+    .button-row{display:flex;gap:13px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:13px;font-weight:750;font-size:.92rem;border:1px solid var(--line);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+    .btn:hover{transform:translateY(-3px)}.btn.primary{background:var(--gradient);color:white;border:0;box-shadow:0 10px 30px rgba(125,92,255,.25)}.btn.secondary{background:var(--surface);color:var(--text)}
+    .socials{display:flex;gap:16px;margin-top:28px;color:var(--muted);font-size:.9rem}.socials a:hover{color:var(--blue)}
+    .hero-visual{display:grid;place-items:center;position:relative}.profile-ring{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;padding:7px;background:var(--gradient);box-shadow:0 0 70px rgba(145,91,255,.23);animation:float 5s ease-in-out infinite}
+    .profile-inner{height:100%;border-radius:50%;overflow:hidden;border:7px solid var(--bg);background:linear-gradient(145deg,#272044,#101a38);display:grid;place-items:center}
+    .profile-inner img{width:100%;height:100%;object-fit:cover}.profile-placeholder{font-size:6rem;font-weight:900;color:#fff}
+    .floating-card{position:absolute;bottom:9%;left:-2%;padding:13px 17px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2);box-shadow:var(--shadow);backdrop-filter:blur(15px);font-size:.85rem}
+    .floating-card strong{display:block}.floating-card small{color:var(--muted)}
+    @keyframes float{50%{transform:translateY(-12px)}}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}.about-art{min-height:340px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(circle at 25% 25%,rgba(155,108,255,.25),transparent 40%),radial-gradient(circle at 80% 75%,rgba(85,184,255,.2),transparent 40%),var(--surface);display:grid;place-items:center;box-shadow:var(--shadow)}
+    .about-art .code-card{font-family:ui-monospace,monospace;font-size:.9rem;line-height:2;color:#c7d4ff;background:rgba(8,12,28,.8);padding:25px;border:1px solid rgba(255,255,255,.12);border-radius:18px;transform:rotate(-4deg)}
+    .about-art .code-card b{color:#ff83c4}.about-art .code-card i{color:#7bd6ff;font-style:normal}
+    .about-copy{color:var(--muted);margin:12px 0 22px}.fact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.fact{padding:15px;border:1px solid var(--line);background:var(--surface);border-radius:14px}.fact strong{display:block;color:var(--text);font-size:.9rem}.fact span{font-size:.82rem;color:var(--muted)}
+    .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:35px}.skill{padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:18px;transition:.25s}.skill:hover,.project:hover{transform:translateY(-5px);border-color:rgba(155,108,255,.5);box-shadow:var(--shadow)}.skill-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.skill-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,rgba(155,108,255,.2),rgba(85,184,255,.16));font-weight:850}.skill small{color:var(--muted)}.bar{height:6px;background:var(--surface-2);border-radius:10px;overflow:hidden}.bar span{display:block;width:0;height:100%;background:var(--gradient);border-radius:10px;transition:width 1.3s ease}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}.project{border:1px solid var(--line);background:var(--surface);border-radius:20px;overflow:hidden;transition:.25s}.project-cover{height:175px;display:grid;place-items:center;font-size:3.2rem;background:linear-gradient(135deg,rgba(155,108,255,.25),rgba(85,184,255,.18));border-bottom:1px solid var(--line)}.project:nth-child(2) .project-cover{background:linear-gradient(135deg,rgba(255,104,181,.2),rgba(155,108,255,.2))}.project:nth-child(3) .project-cover{background:linear-gradient(135deg,rgba(85,184,255,.2),rgba(45,205,180,.18))}
+    .project-body{padding:20px}.project-body p{color:var(--muted);font-size:.9rem;margin:8px 0 15px}.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{font-size:.72rem;padding:4px 9px;border-radius:20px;background:var(--surface-2);color:var(--muted)}.project-links{display:flex;gap:16px;margin-top:18px;font-size:.83rem;font-weight:700}.project-links a:hover{color:var(--blue)}
+    .timeline{margin-top:35px;max-width:780px;border-left:2px solid rgba(155,108,255,.45);padding-left:28px}.timeline-item{position:relative;padding:0 0 30px}.timeline-item:before{content:"";position:absolute;left:-36px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--gradient);box-shadow:0 0 0 5px rgba(155,108,255,.12)}.timeline-card{padding:20px;border:1px solid var(--line);background:var(--surface);border-radius:16px}.timeline-card p{color:var(--muted);font-size:.9rem;margin-top:6px}.timeline-date{font-size:.78rem;color:var(--blue);font-weight:750}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;margin-top:35px}.contact-info p{color:var(--muted);margin:12px 0 22px}.contact-item{padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}.contact-item strong{display:block;color:var(--text);font-size:.85rem}
+    form{padding:25px;border:1px solid var(--line);background:var(--surface);border-radius:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field.full{grid-column:1/-1}.field label{font-size:.82rem;font-weight:700}.field input,.field textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:12px 13px;border-radius:11px;outline:none;transition:border .2s}.field input:focus,.field textarea:focus{border-color:var(--purple)}.field textarea{min-height:125px;resize:vertical}.form-message{font-size:.85rem;margin-top:12px;color:var(--blue);min-height:22px}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .top-btn{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border:0;border-radius:14px;background:var(--gradient);color:white;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;z-index:15}.top-btn.show{opacity:1;pointer-events:auto;transform:none}
+    .reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity .7s ease, transform .7s ease;
+}Bore AmulyarevealBore Amulyavisible{opacity:1;transform:none}
+    @media(max-width:900px){Bore Amulyahero-grid{gap:30px}Bore Amulyaskills-grid{grid-template-columns:repeat(3,1fr)}.projects-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.section{padding:80px 0}.menu-btn{display:block}.nav-links{position:absolute;top:76px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px 22px 18px;background:var(--nav);border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.nav-links a{display:block;padding:12px}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero{padding-top:125px}.hero-visual{order:-1}.profile-ring{width:230px}.floating-card{left:8%;bottom:2%}.about-art{min-height:250px}.skills-grid{grid-template-columns:repeat(2,1fr)}.projects-grid{grid-template-columns:1fr}.hero h1{letter-spacing:-2px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+    @media(max-width:390px){.container{width:min(100% - 30px,1120px)}.skills-grid{grid-template-columns:1fr}.hero h1{font-size:2.7rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="orb one"></div><div class="orb two"></div>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home">Your<span>Portfolio.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions"><button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme">☼</button><button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">☰</button></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">Hello, welcome to my portfolio</div>
+          <h1>I'm <span class="name gradient-text">Bore Amulya</span></h1>
+          <div class="role-line">I am a <span class="typed" id="typedText"></span><span class="cursor">|</span></div>
+          <p class="hero-copy">A passionate student and aspiring developer who enjoys turning ideas into useful, elegant digital experiences. I love learning new technologies and building projects that solve real problems.</p>
+          <div class="button-row"><a class="btn primary" href="#contact">Hire Me ↗</a><a class="btn secondary" href="assets/your-cv.pdf" download>Download CV ↓</a></div>
+          <div class="socials"><a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a><a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://instagram.com/yourusername" target="_blank" rel="noopener">Instagram ↗</a></div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="profile-ring"><div class="profile-inner"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85" alt="Profile placeholder portrait" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="profile-placeholder" style="display:none">YN</span></div></div>
+          <div class="floating-card"><strong>✦ Open to opportunities</strong><small>Learning • Building • Growing</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about"><div class="container about-grid">
+      <div class="about-art reveal"><div class="code-card"><span style="color:#8ce6b5">const</span> developer = {<br>&nbsp; name: <b>"Bore Amulya"</b>,<br>&nbsp; passion: <i>"Building for web"</i>,<br>&nbsp; learning: <i>"Every day"</i><br>};<br><span style="color:#8ce6b5">console</span>.log(developer);</div></div>
+      <div class="reveal"><div class="eyebrow">Get to know me</div><h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+        <p class="about-copy">I am Bore Amulya, a passionate and dedicated student interested in programming, web development, and technology. I enjoy learning new skills, solving problems, and building creative projects. My goal is to become a successful software developer and build innovative applications. with a strong interest in programming, web development, and technology. I enjoy exploring how things work, strengthening my problem-solving skills, and collaborating on creative ideas. My goal is to grow into a skilled software developer and contribute to meaningful projects.</p>
+        <div class="fact-grid"><div class="fact"><strong>Education</strong><span>b.tech-CSE / Course</span></div><div class="fact"><strong>Location</strong><span>Your City, India</span></div><div class="fact"><strong>Interests</strong><span>Web • Coding • UI Design</span></div><div class="fact"><strong>Goal</strong><span>Software Developer</span></div></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="skills"><div class="container"><div class="reveal"><div class="eyebrow">What I work with</div><h2 class="section-title">My <span class="gradient-text">Skills</span></h2><p class="section-intro">Technologies and tools I am learning and using to bring ideas to life. Skill levels are editable examples.</p></div>
+      <div class="skills-grid">
+        <div class="skill reveal"><div class="skill-top"><span class="skill-icon">HTML</span><small>90%</small></div><h3>HTML5</h3><div class="bar"><span data-width="90%"></span></div></div>
+        <div class="skill reveal"><div class="skill-top"><span class="skill-icon">CSS</span><small>85%</small></div><h3>CSS3</h3><div class="bar"><span data-width="85%"></span></div></div>
+        <div class="skill reveal"><div class="skill-top"><span class="skill-icon">JS</span><small>70%</small></div><h3>JavaScript</h3><div class="bar"><span data-width="70%"></span></div></div>
+        <div class="skill reveal"><div class="skill-top"><span class="skill-icon">Py</span><small>75%</small></div><h3>Python</h3><div class="bar"><span data-width="75%"></span></div></div>
+        <div class="skill reveal"><div class="skill-top"><span class="skill-icon">C</span><small>80%</small></div><h3>C Programming</h3><div class="bar"><span data-width="80%"></span></div></div>
+        <div class="skill reveal"><div class="skill-top"><span class="skill-icon">J</span><small>65%</small></div><h3>Java</h3><div class="bar"><span data-width="65%"></span></div></div>
+        <div class="skill reveal"><div class="skill-top"><span class="skill-icon">Git</span><small>70%</small></div><h3>Git &amp; GitHub</h3><div class="bar"><span data-width="70%"></span></div></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="projects"><div class="container"><div class="reveal"><div class="eyebrow">A few things I've built</div><h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2><p class="section-intro">Replace these sample projects with your own work, screenshots, and repository links.</p></div>
+      <div class="projects-grid">
+        <article class="project reveal"><div class="project-cover">🖥️</div><div class="project-body"><h3>Personal Portfolio</h3><p>A responsive portfolio website to introduce myself, highlight my skills, and showcase my work.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><div class="project-links"><a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a><a href="#" aria-label="Add live demo URL">Live Demo ↗</a></div></div></article>
+        <article class="project reveal"><div class="project-cover">📝</div><div class="project-body"><h3>To-Do List App</h3><p>A simple task manager concept with an intuitive interface to add, complete, and organize daily tasks.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><div class="project-links"><a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a><a href="#" aria-label="Add live demo URL">Live Demo ↗</a></div></div></article>
+        <article class="project reveal"><div class="project-cover">💡</div><div class="project-body"><h3>Student Utility Tool</h3><p>A student-focused utility project designed to make everyday academic tasks easier and quicker.</p><div class="tags"><span class="tag">Python</span><span class="tag">Problem Solving</span></div><div class="project-links"><a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a><a href="#" aria-label="Add live demo URL">Live Demo ↗</a></div></div></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="education"><div class="container"><div class="reveal"><div class="eyebrow">My learning journey</div><h2 class="section-title">Education &amp; <span class="gradient-text">Experience</span></h2><p class="section-intro">Add your actual institutions, dates, achievements, and any internships here.</p></div>
+      <div class="timeline">
+        <div class="timeline-item reveal"><div class="timeline-card"><span class="timeline-date">2024 – Present</span><h3><h3>B.Tech - Computer Science and Engineering</h3>
+<p>Your College Name</p>
+<p>Currently Pursuing</p> / College Course</h3><p>Your College Name · Your City</p><p>Currently developing a foundation in programming, computer science, and practical project development.</p></div></div>
+        <div class="timeline-item reveal"><div class="timeline-card"><span class="timeline-date">2022 – 2024</span><h3>Intermediate / Higher Secondary</h3><p>Your School or College Name</p><p>Add your stream, key subjects, achievements, or academic highlights.</p></div></div>
+        <div class="timeline-item reveal"><div class="timeline-card"><span class="timeline-date">Completed</span><h3>Secondary School Education</h3><p>Your School Name</p><p>Add your completion year and any notable accomplishments.</p></div></div>
+      </div>
+    </div></section>
+
+    <section class="
